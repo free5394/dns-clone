@@ -118,7 +118,11 @@ describe("/api/setup 原子占用 (I4)", () => {
                         return /SELECT value FROM settings WHERE key = \?/.test(sql) ? wrapStmt(s) : s;
                     };
                 }
-                return Reflect.get(target, prop);
+                // workerd 的 D1 方法带私有字段品牌检查：以 Proxy 作 receiver 调用会抛
+                // TypeError（Cannot read private member #... from an object whose class did not
+                // declare it）。这里把方法绑定回真实实例，Proxy 只保留读取拦截。
+                const value = Reflect.get(target, prop, target);
+                return typeof value === "function" ? (value as (...args: unknown[]) => unknown).bind(target) : value;
             },
         }) as unknown as D1Database;
     }
