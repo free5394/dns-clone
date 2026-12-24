@@ -36,14 +36,14 @@
         "test:node": "vitest run --config vitest.node.config.ts"
     },
     "devDependencies": {
-        "@cloudflare/vitest-plugin": "1.9.0",
-        "@types/node": "^26.6.6",
-        "@vitest/coverage-istanbul": "5.1.1",
+        "@cloudflare/vitest-plugin": "1.13.1",
+        "@types/node": "^26.6.12",
+        "@vitest/coverage-istanbul": "5.1.2",
         "esbuild": "^0.28.2",
-        "oxlint": "~1.95.0",
-        "prettier": "~3.10.1",
-        "typescript": "7.0.2",
-        "vitest": "^5.1.1",
-        "wrangler": "4.166.0"
+        "oxlint": "~1.98.0",
+        "prettier": "~3.10.3",
+        "typescript": "7.1.2",
+        "vitest": "^5.1.2",
+        "wrangler": "4.176.1"
     }
 }
